@@ -1,4 +1,5 @@
-/* Labels for observed player populations, edited policies, evidence and trust. */
+/* SPDX-License-Identifier: Apache-2.0
+ * River Notes adapted and translated GTOpen's player model, policy and evidence labels. */
 (() => {
   'use strict';
   const names = {

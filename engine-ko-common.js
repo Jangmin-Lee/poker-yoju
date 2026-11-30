@@ -1,4 +1,5 @@
-/* Shared game state, engine feedback and confirmations on the advanced screen. */
+/* SPDX-License-Identifier: Apache-2.0
+ * River Notes adapted and translated GTOpen's game state, feedback and confirmation messages. */
 (() => {
   const tr = s => globalThis.RiverKorean.translate(s);
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

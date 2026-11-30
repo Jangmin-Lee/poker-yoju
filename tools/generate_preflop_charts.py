@@ -119,7 +119,7 @@ def build_reader(work, env):
     src = build / "crates/solver/src"
     shutil.copy2(Path(__file__).with_name("chart_action_values.rs"), src / "preflop/river_chart.rs")
     with (src / "preflop/mod.rs").open("a") as f:
-        f.write("\npub mod river_chart;\n")
+        f.write("\n// Modified by River Notes to expose the preflop chart reader.\npub mod river_chart;\n")
     (src / "bin/river-chart-reader.rs").write_text(
         'fn main() { let save = std::env::args().nth(1).expect("save path");\n'
         '  let data = solver::preflop::river_chart::extract(&save).expect("read solve");\n'

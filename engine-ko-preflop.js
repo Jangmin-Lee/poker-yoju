@@ -1,4 +1,5 @@
-/* Korean interface copy for the pinned GTOpen Preflop Lab. */
+/* SPDX-License-Identifier: Apache-2.0
+ * River Notes adapted and translated the GTOpen Preflop Lab interface text. */
 (() => {
   'use strict';
   const labels = {

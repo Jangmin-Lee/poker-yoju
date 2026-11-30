@@ -25,6 +25,7 @@ TOOLCHAIN = "1.98.0"
 EXE = ".exe" if os.name == "nt" else ""
 CHART_FILE = ROOT / "charts" / "river-notes-preflop.json"
 PUBLIC_FILES = (
+    "LICENSE", "THIRD_PARTY_NOTICES.md",
     "index.html", "solver.html", "guide.html",
     "example.html", "example.js", "example-ev.js", "example-hand-data.js", "example.css",
     "cards.js", "icm.js", "simulation.js", "table-view.js",
@@ -128,7 +129,9 @@ def mount_pages():
         shutil.copy2(document, target / "docs" / document.name)
     shutil.copy2(UPSTREAM / "LICENSE", target / "GTOpen-LICENSE.txt")
     original = (UPSTREAM / "web" / "index.html").read_text(encoding="utf-8")
-    page = original.replace('<html lang="en">', '<html lang="ko" class="rn-korean">')
+    page = original.replace('<html lang="en">',
+        '<!-- Modified by River Notes from GTOpen web/index.html for the Korean solver interface. -->\n'
+        '<html lang="ko" class="rn-korean">', 1)
     page = page.replace('<head>', '<head>\n<base href="/">')
     page = page.replace('<title>GTOpen — Poker Solver</title>', '<title>고급 GTO 솔버 · 리버 노트</title>')
     styles = ('<link rel="stylesheet" href="/river-notes/engine-ko.css">\n'
@@ -138,7 +141,9 @@ def mount_pages():
     tooltip = (UPSTREAM / "web/js/tooltip.js").read_text(encoding="utf-8")
     tooltip = tooltip.replace("'./tip_place.js'", "'/js/tip_place.js'")
     tooltip = tooltip.replace("  describe(t);", "  globalThis.RiverKorean.render(tipEl);\n  describe(t);")
-    (target / "tooltip-ko.js").write_text(tooltip, encoding="utf-8")
+    (target / "tooltip-ko.js").write_text(
+        "// Modified by River Notes from GTOpen web/js/tooltip.js to translate tooltip content.\n" + tooltip,
+        encoding="utf-8")
     # Search the names displayed by the Korean model library as well as the
     # upstream keys. Edits, storage and API calls still use the canonical name.
     preflop = (UPSTREAM / "web/js/preflop_lab.js").read_text(encoding="utf-8")
@@ -148,7 +153,9 @@ def mount_pages():
         "RiverKorean.translate(modelDisplayName(m.name)).toLowerCase().includes(search))")
     preflop = preflop.replace('`${S.positions[i]} ${m.label}`.toLowerCase().includes(search)',
         "([S.positions[i], m.label, RiverKorean.translate(m.label)].join(' ').toLowerCase().includes(search))")
-    (target / "preflop-lab-ko.js").write_text(preflop, encoding="utf-8")
+    (target / "preflop-lab-ko.js").write_text(
+        "// Modified by River Notes from GTOpen web/js/preflop_lab.js to support Korean search.\n" + preflop,
+        encoding="utf-8")
     imports = '<script type="importmap">{"imports":{"/js/tooltip.js":"/river-notes/tooltip-ko.js","/js/preflop_lab.js":"/river-notes/preflop-lab-ko.js"}}</script>'
     chart_info = json.dumps(install_charts(), ensure_ascii=False).replace("<", "\\u003c")
     chart_meta = f'<script type="application/json" id="rn-chart-meta">{chart_info}</script>'

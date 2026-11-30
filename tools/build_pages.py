@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Source HTML keeps its original routes for file:// and the local engine.
 PAGES = {"example.html": "", "index.html": "simulator.html", "guide.html": "guide.html"}
 ASSETS = (
+    "LICENSE", "THIRD_PARTY_NOTICES.md",
     "base.css", "tokens.css", "style.css", "lab.css", "hand-ui.css", "table-view.css",
     "example.css", "guide.css", "cards.js", "simulation.js", "icm.js", "table-view.js",
     "lab-inputs.js", "lab-worker.js", "lab.js", "example-hand-data.js", "example-ev.js", "example.js",

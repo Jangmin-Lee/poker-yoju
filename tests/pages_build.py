@@ -45,6 +45,10 @@ class PagesBuild(unittest.TestCase):
         routes = {"index.html": "", "simulator.html": "simulator.html", "guide.html": "guide.html"}
         sitemap = ET.parse(site / "sitemap.xml")
         self.assertEqual({node.text for node in sitemap.findall(".//{*}loc")}, {base + r for r in routes.values()})
+        guide_links = Page(site / "guide.html").values("a", "href")
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+            self.assertIn(name, guide_links)
+            self.assertEqual((site / name).read_bytes(), (ROOT / name).read_bytes())
         for filename, route in routes.items():
             with self.subTest(page=filename):
                 doc = Page(site / filename)

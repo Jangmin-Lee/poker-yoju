@@ -1,4 +1,6 @@
-/* Korean UI strings for GTOpen 1.14.3. Poker notation and numeric inputs retain their original units. */
+/* SPDX-License-Identifier: Apache-2.0
+ * River Notes adapted and translated GTOpen 1.14.3's postflop interface text.
+ * Poker notation and numeric inputs retain their original units. */
 (() => {
   const labels = {
     "GTOpen — Poker Solver": "GTOpen 포커 솔버",
