@@ -1,0 +1,25 @@
+/* River Notes brand system. Common roles for the hand simulator and GTO solver. */
+:root {
+  color-scheme: light;
+  --paper: #f4f5f1; --surface: #fffefa; --ink: #1c2927; --muted: #52615b;
+  --rule: #818c82; --soft-rule: #d9ded6; --green: #17674e;
+  --felt: #154c3e; --felt-dark: #103b32; --felt-ink: #fffef4; --mint: #d1e8ca;
+  --wash: #eff2eb; --active: #e2efdf; --negative: #9e4436; --red-suit: #a83e33;
+  --on-felt-muted: #daeadc; --felt-rule: #8aab95; --card-paper: #fffdf1; --card-ink: #202922;
+  --gold: #f4d693; --table-rail: #79765e; --chip-back: #374f66; --backdrop: #152923ae;
+  --soft-shadow: 0 2px 5px #26372c14; --radius: 12px; --control-radius: 6px;
+  --body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "Baskervville", Georgia, serif; --digits: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--body); --font-body: var(--body); --font-outlier: var(--digits);
+  --color-paper: var(--paper); --color-paper-2: var(--surface); --color-paper-3: var(--wash);
+  --color-ink: var(--ink); --color-ink-2: var(--ink); --color-muted: var(--muted); --color-rule: var(--rule);
+  --color-accent: var(--green); --color-accent-ink: var(--felt-ink); --color-focus: var(--green);
+  --color-error: var(--negative); --color-success: var(--green);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: .75rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem;
+  --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-display: 2.074rem; --text-section: 1.2rem;
+  --text-title: 1rem; --text-lead: 1rem; --tracking-display: -.035em;
+  --container: 1320px; --gutter: 32px; --gap-columns: 24px; --radius-card: var(--radius); --radius-pill: 999px;
+  --rule-hair: 1px; --shadow-card: var(--soft-shadow); --dur-micro: 120ms; --dur-short: 220ms;
+}

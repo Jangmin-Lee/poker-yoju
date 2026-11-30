@@ -1,0 +1,51 @@
+.solver-main { padding-bottom: 3rem; }
+.solver-links, .solver-buttons, .node-actions, .solver-path { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.solver-links a { font-size: .88rem; font-weight: 650; color: var(--green); }
+.solver-layout { display: grid; grid-template-columns: minmax(19rem, .8fr) minmax(0, 1.2fr); gap: var(--space-lg); align-items: start; }
+.solver-panel { background: var(--surface); border: 1px solid var(--soft-rule); border-radius: var(--radius); padding: clamp(1rem, 2.1vw, 1.75rem); min-width: 0; }
+.solver-heading, .node-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; }
+.solver-heading { border-bottom: 1px solid var(--soft-rule); padding-bottom: 1rem; margin-bottom: .3rem; }
+.solver-heading > span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.solver-panel label { display: block; font-weight: 650; font-size: .91rem; margin: .92rem 0 .3rem; }
+.solver-panel label span { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.solver-panel fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.solver-main :is(textarea, input, select) { width: 100%; color: var(--ink); border: 1px solid var(--rule); border-radius: var(--control-radius); background-color: #fff; padding: .48rem .65rem; font-variant-numeric: tabular-nums; }
+.solver-main select { padding-right: 2rem; }
+.solver-main textarea { display: block; min-height: 2.8rem; resize: vertical; }
+.solver-main fieldset:disabled :is(input, textarea) { background-color: var(--wash); }
+.solver-hint, .solver-status, #launchHelp { font-size: .85rem; margin-top: .45rem; color: var(--muted); }
+.solver-panel .error, #launchHelp { margin: .6rem 0; }
+#launchHelp { padding: .75rem; background-color: var(--wash); border-radius: var(--control-radius); }
+#launchHelp code { color: var(--ink); }
+.solver-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.solver-panel details { margin-top: 1rem; padding: .75rem 0; border-block: 1px solid var(--soft-rule); }
+.solver-panel summary { font-weight: 620; font-size: .9rem; }
+.solver-main button { padding: .45rem .8rem; min-height: 42px; border: 1px solid var(--rule); border-radius: var(--control-radius); background-color: var(--surface); font-weight: 600; }
+.solver-panel button:hover:enabled { background: var(--wash); }
+.solver-panel .solver-primary { color: var(--card-paper); border-color: var(--felt); background: var(--felt); }
+.solver-panel .solver-primary:hover:enabled { background: var(--felt-dark); }
+.solver-panel button:disabled { opacity: .6; }
+#spotForm .solver-buttons { margin: 1rem 0 .4rem; }
+.empty-results { color: var(--muted); margin: 1.25rem 0; }
+.solver-tabletop { border-radius: var(--radius); padding: 1.1rem 1.25rem; margin: 1rem 0 .75rem; color: var(--felt-ink); background: var(--felt); }
+.node-heading span { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.board-cards { display: flex; gap: clamp(.2rem, 1vw, .6rem); margin-top: .75rem; }
+.board-cards img { width: clamp(2.1rem, 5vw, 3.9rem); height: auto; }
+.solver-path { font-size: .87rem; color: var(--muted); margin-bottom: .6rem; }
+.solver-path button { font-size: .82rem; }
+.node-actions { padding-bottom: .8rem; border-bottom: 1px solid var(--soft-rule); }
+.node-actions:empty { display: none; }
+#nextCard { width: auto; }
+.combo-summary { padding: .8rem 0; color: var(--felt); font-weight: 650; font-variant-numeric: tabular-nums; }
+#actionSection { margin: .2rem 0 1rem; }
+#actionSection h3 { margin-bottom: .5rem; }
+#actionSection table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+#actionSection :is(th, td) { text-align: right; padding: .45rem .4rem; border-bottom: 1px solid var(--soft-rule); }
+#actionSection th:first-child { text-align: left; }
+#actionSection thead { font-size: .83rem; color: var(--muted); }
+.hand-reading { background: var(--wash); border-left: 3px solid var(--green); border-radius: 0 var(--control-radius) var(--control-radius) 0; padding: .85rem 1rem; }
+.hand-reading p { font-size: .9rem; margin-top: .4rem; }
+.hand-reading p:empty { display: none; }
+.reading-link { display: inline-block; margin-top: .5rem; font-size: .86rem; color: var(--green); }
+@media (max-width: 52rem) { .solver-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+@media (max-width: 33rem) { .masthead-inner { flex-wrap: wrap; padding-top: .65rem; } .masthead nav { gap: .8rem; } .solver-heading { flex-wrap: wrap; } }

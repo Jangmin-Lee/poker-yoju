@@ -1,0 +1,5 @@
+SVGCards, Vertical2 two-colour jumbo-index deck, by Saul Spatz.
+Source: https://github.com/saulspatz/SVGCards
+Upstream files: Decks/Vertical2/pngs, retrieved 2026-11-30.
+The author designates these playing cards public domain in the project's README.
+The 52 faces are the original PNGs, renamed by rank and suit. back.png is blueBack.png.

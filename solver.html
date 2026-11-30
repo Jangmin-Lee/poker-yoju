@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTO 솔버 | River Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="solver.css">
+  <script defer src="solver-ui.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap masthead-inner">
+    <span class="brand"><span class="logo-chip" aria-hidden="true"></span>River Notes</span>
+    <nav aria-label="분석 도구"><a href="example.html">예제 핸드 복기</a><a href="index.html">핸드 시뮬레이션</a><a href="solver.html" aria-current="page">GTO 솔버</a><a href="guide.html">사용 안내</a></nav>
+  </div></header>
+  <main class="wrap solver-main">
+    <div class="intro"><div><h1>포스트플롭 GTO 솔버</h1><p>두 사람의 레인지와 베팅 크기를 정하고, 각 핸드의 전략 빈도와 EV를 비교하세요.</p></div>
+    <div class="solver-links"><a id="advanced" href="advanced.html">고급 솔버 열기 →</a></div></div>
+    <noscript><p>전략을 계산하려면 자바스크립트를 켜 주세요.</p></noscript>
+    <div class="solver-layout">
+      <section class="solver-panel" aria-labelledby="setup-title"><div class="solver-heading"><h2 id="setup-title">핸드 설정</h2><span id="engineVersion">GTOpen</span></div>
+        <form id="spotForm"><fieldset id="spotFields"><legend class="visually-hidden">두 플레이어와 게임 트리</legend>
+          <label for="board">보드</label><input id="board" value="Ks 7h 2d 3c 4s" required aria-describedby="boardHelp" autocomplete="off" spellcheck="false">
+          <p id="boardHelp" class="solver-hint">플롭 3장, 턴 4장, 리버 5장. 선택한 스트리트의 첫 결정부터 계산해요.</p>
+          <label for="rangeOop">OOP 레인지 <span>먼저 행동</span></label><textarea id="rangeOop" rows="2" required spellcheck="false" aria-describedby="rangeHelp">QQ,JJ,TT,99,AhKh,AsKs,87s,A5s</textarea>
+          <label for="rangeIp">IP 레인지 <span>나중에 행동</span></label><textarea id="rangeIp" rows="2" required spellcheck="false" aria-describedby="rangeHelp">AA,KK,AQs,JTs,T9s,65s</textarea>
+          <p id="rangeHelp" class="solver-hint">AA는 모든 에이스 페어, AhKh는 특정 두 장, KQs:0.5는 KQs에 50% 가중치를 줘요.</p>
+          <div class="solver-pair"><div><label for="pot">시작 팟 (칩)</label><input id="pot" type="number" min="0.000001" step="any" value="60" required></div><div><label for="stack">유효 스택 (칩)</label><input id="stack" type="number" min="0.000001" step="any" value="300" required></div></div>
+          <details><summary>베팅 크기와 계산 설정</summary>
+            <p class="solver-hint">양쪽은 각 스트리트에서 아래 크기를 사용해요. 여러 크기는 쉼표로 구분해요. 자리와 스트리트별 크기는 고급 솔버에서 설정할 수 있어요.</p>
+            <div class="solver-pair"><div><label for="betSizes">베팅 (팟 %)</label><input id="betSizes" value="75" required></div><div><label for="raiseSizes">레이즈 (콜 후 팟 %)</label><input id="raiseSizes" value="100"></div></div>
+            <div class="solver-pair"><div><label for="rake">레이크 (%)</label><input id="rake" type="number" min="0" max="100" step="any" value="0" required></div><div><label for="rakeCap">레이크 상한 (칩)</label><input id="rakeCap" type="number" min="0" step="any" value="0" required></div></div>
+            <p class="solver-hint">상한 0은 무제한이에요. 스트리트마다 레이즈를 한 번까지 허용해요. 스택의 67% 이상을 쓰는 크기는 올인으로 바뀌어요.</p>
+            <div class="solver-pair"><div><label for="accuracy">목표 오차 (시작 팟 %)</label><input id="accuracy" type="number" min="0" step="any" value="0.3" required></div><div><label for="iterations">최대 반복 횟수</label><input id="iterations" type="number" min="1" max="4294967295" step="1" value="500" required></div></div>
+          </details>
+        </fieldset>
+        <div class="solver-buttons"><button type="submit" id="solve" class="solver-primary">전략 계산하기</button><button type="button" id="stop" hidden>계산 중단</button></div>
+        </form>
+        <p role="status" id="status" class="solver-status">엔진 연결을 확인하고 있어요.</p><p role="alert" id="error" class="error" hidden></p>
+        <div id="launchHelp" hidden><p><a href="example.html">설치 없이 예제 핸드 복기</a>에서 상대의 콜 빈도를 바꾸고 베팅 EV를 비교할 수 있어요.</p><p>직접 입력한 조건을 풀려면 프로젝트 폴더에서 <code>python3 start_solver.py</code>를 실행하세요.</p><a href="http://127.0.0.1:3737/river-notes/solver.html">로컬 솔버 열기</a></div>
+      </section>
+      <section class="solver-panel solver-results" aria-labelledby="results-title"><div class="solver-heading"><h2 id="results-title">결과 탐색</h2><span id="solveStats"></span></div>
+        <p class="empty-results" id="empty">전략 계산하기를 누르면 현재 보드의 첫 결정부터 볼 수 있어요.</p>
+        <div id="inspector" hidden>
+          <div class="solver-tabletop"><div class="node-heading"><h3 id="nodeTitle"></h3><span id="nodePot"></span></div><div id="boardCards" class="board-cards"></div></div>
+          <div class="solver-path"><button type="button" id="back">한 단계 뒤로</button><span id="pathText"></span><a id="advancedNode" href="advanced.html#browse">고급 솔버에서 이 결정 보기</a></div>
+          <div id="nextActions" class="node-actions" role="group" aria-label="다음 결정 탐색"></div>
+          <div id="chancePanel" hidden><label for="nextCard">다음 보드 카드</label><div class="solver-buttons"><select id="nextCard"></select><button id="dealCard" type="button">카드 열기</button></div></div>
+          <div class="solver-pair"><div><label for="seat">결과를 볼 자리</label><select id="seat"><option value="0">OOP · 먼저 행동</option><option value="1">IP · 나중에 행동</option></select></div><div><label for="combo">핸드 조합</label><select id="combo"></select></div></div>
+          <p id="comboSummary" class="combo-summary"></p>
+          <section id="actionSection"><h3>액션별 전략</h3><table><thead><tr><th scope="col">액션</th><th scope="col">빈도</th><th scope="col">EV (칩)</th></tr></thead><tbody id="actions"></tbody></table></section>
+          <div class="hand-reading" aria-live="polite" aria-atomic="true"><h3>이 조합의 결과 읽기</h3><p id="frequencyReading"></p><p id="valueReading"></p></div>
+          <p class="solver-hint">EV는 이 시점의 팟에서 해당 조합이 기대할 수 있는 칩 가치예요. 이후 더 내야 하는 칩을 반영해요.</p>
+          <a class="reading-link" href="guide.html#solver">전략 빈도와 EV 읽는 법 →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

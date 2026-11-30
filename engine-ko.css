@@ -1,0 +1,51 @@
+#rn-engine-guide {
+  padding: 14px clamp(12px, 2.1vw, 32px) 12px;
+  background: #14231e;
+  border-bottom: 1px solid #416152;
+  color: #eff8f3;
+  font: 400 14px/1.5 system-ui, sans-serif;
+  text-align: left;
+}
+.rn-engine-head, .rn-engine-head nav, .rn-engine-workflows, .rn-engine-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.rn-engine-head, .rn-engine-foot { justify-content: space-between; }
+#rn-engine-guide h1 { margin: 0; font: 650 18px/1.4 system-ui, sans-serif; letter-spacing: -.025em; }
+#rn-engine-guide nav a { color: #d4ece1; text-decoration: underline; text-underline-offset: 3px; }
+.rn-engine-workflows { margin: 10px 0 8px; gap: 5px; }
+.rn-engine-workflows button {
+  border: 1px solid #4b6057;
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: #1b2f26;
+  color: #f0f6f3;
+  cursor: pointer;
+  font: inherit;
+}
+.rn-engine-workflows button[aria-pressed="true"] { background: #c5e8d4; color: #123725; border-color: #c5e8d4; }
+#rn-engine-guide :focus-visible { outline: 2px solid #f1db81; outline-offset: 2px; }
+.rn-engine-foot { align-items: baseline; }
+.rn-engine-foot p { flex: 1 1 400px; color: #d7e5de; line-height: 1.6; }
+@media (max-width: 700px) {
+  #rn-engine-guide { padding: 10px 12px; }
+  .rn-engine-head nav { gap: 12px; }
+  .rn-engine-workflows button { min-height: 32px; }
+  html.rn-korean #topbar { height: auto; flex-wrap: wrap; gap: 4px; padding: 5px; }
+  html.rn-korean #tabs { order: 1; width: 100%; }
+  html.rn-korean #tabs .tab { flex: 1; min-width: 0; white-space: normal; font-size: 10px; }
+}
+.rn-engine-locate { border: 0; background: transparent; color: #d4ece1; text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+html.rn-korean #actions-title.stale::after { content: '이전 계산'; letter-spacing: normal; }
+
+.rn-chart-info { margin-block: 6px 10px; color: #c9d7cf; font: 400 13px/1.6 system-ui, sans-serif; }
+.rn-chart-info summary { width: fit-content; cursor: pointer; color: #b1dbbf; }
+.rn-chart-info p { margin: .45em 0; word-break: keep-all; overflow-wrap: anywhere; }
+#pfl-canon .pfl-grid2 > label { display: grid; gap: 3px; min-width: 0; }
+#pfl-canon .pfl-grid2 :is(input, select) { width: 100%; box-sizing: border-box; min-width: 0; }
+@media (max-width: 600px) {
+  #pfl-grid .cell .tag { font-size: 10px; padding: 1px; letter-spacing: 0; }
+  #pfl-grid .cell .sub { font-size: 8px; padding: 0 1px; }
+}

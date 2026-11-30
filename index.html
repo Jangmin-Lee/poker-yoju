@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="내 패와 보드, 상대가 들 수 있는 패를 입력하고 폴드·콜·레이즈의 기댓값을 비교하세요. 헤즈업부터 여러 명이 참여한 팟까지 브라우저에서 직접 시뮬레이션할 수 있어요.">
+  <meta name="theme-color" content="#f5f5ef">
+  <title>홀덤 EV 시뮬레이터 · 폴드·콜·레이즈 기댓값 비교 | River Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="hand-ui.css">
+  <link rel="stylesheet" href="table-view.css">
+  <script defer src="cards.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="icm.js"></script>
+  <script defer src="table-view.js"></script>
+  <script defer src="lab-inputs.js"></script>
+  <script defer src="lab-worker.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body class="lab">
+  <header class="masthead"><div class="wrap masthead-inner">
+    <div class="brand" lang="en"><span class="logo-chip" aria-hidden="true"></span>River Notes</div>
+    <nav aria-label="분석 도구"><a href="example.html">예제 핸드 복기</a><a class="selected" aria-current="page" href="index.html">핸드 시뮬레이션</a><a href="solver.html">GTO 솔버</a><a href="guide.html">사용 안내</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>홀덤 <span lang="en">EV</span> 시뮬레이터</h1><p>내 패와 보드, 상대의 범위와 행동을 설정하고 각 선택의 기댓값을 비교하세요.</p>
+        <a class="intro-example" href="example.html">처음이라면 한 핸드 따라 해보기 <span aria-hidden="true">→</span></a></div>
+      <div class="preset-wrap"><label for="labPreset">상황 예제</label><select id="labPreset">
+        <option value="multiway">상대 4명 (플롭)</option><option value="fourbluff">4명에게 블러프 (리버)</option><option value="headsup">헤즈업 (리버)</option><option value="sidepot">사이드 팟 (턴)</option><option value="custom" disabled>직접 입력</option>
+      </select></div>
+    </div>
+    <noscript><p class="error">계산기를 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    <div class="lab-workbench">
+      <div class="scenario-workspace">
+        <div id="sectionTabs" role="tablist" aria-label="핸드 조건">
+          <button id="tab-hand" type="button" role="tab" data-panel="hand" aria-controls="panel-hand" aria-selected="true">핸드와 보드</button>
+          <button id="tab-seats" type="button" role="tab" data-panel="seats" aria-controls="panel-seats" aria-selected="false" tabindex="-1">좌석과 범위</button>
+          <button id="tab-bets" type="button" role="tab" data-panel="bets" aria-controls="panel-bets" aria-selected="false" tabindex="-1">베팅 액션</button>
+          <button id="tab-settings" type="button" role="tab" data-panel="settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">게임 설정</button>
+        </div>
+        <div id="labInputs"></div>
+      </div>
+      <aside class="lab-output" id="labOutcome" aria-label="시뮬레이션 결과">
+        <section class="felt outcome">
+          <div class="outcome-top"><h2>추정 EV가 가장 높은 선택</h2><span class="unit-marker" id="unitMarker">칩 EV</span></div>
+          <div class="result-line"><div id="topAction" class="best-action">계산 준비 중</div>
+          <div class="best-value"><strong id="topEv"></strong><span id="topUnit">칩 / 핸드</span></div></div>
+          <p id="certainty">설정한 상대 범위와 행동 빈도를 사용해요.</p>
+        </section>
+        <div class="run-panel">
+          <button id="run" class="primary" type="button">EV 계산하기</button><button id="cancel" type="button" class="subtle" hidden>중단</button>
+          <span id="runStatus" role="status">입력을 준비하고 있어요.</span>
+          <progress id="progress" max="100" value="0" aria-label="계산 진행률" hidden></progress>
+        </div>
+        <p class="error lab-error" id="labError" role="alert" hidden></p>
+        <button type="button" id="errorJump" class="error-jump" hidden>입력 위치로 이동</button>
+        <section class="panel action-panel">
+          <div class="result-head"><h2>액션별 비교</h2><div id="metricSwitch" role="group" aria-label="비교 단위" hidden><button type="button" data-metric="chip" aria-pressed="true">칩 EV</button><button type="button" data-metric="icm" aria-pressed="false">예상 상금</button></div></div>
+          <div class="result-table-wrap"><table class="lab-table">
+            <thead><tr><th scope="col">내 선택</th><th scope="col" id="metricHeading">칩 EV</th><th scope="col">95% 오차폭</th><th scope="col">전원 폴드</th></tr></thead>
+            <tbody id="actionRows"></tbody>
+          </table></div>
+          <dl class="equity-line"><dt>쇼다운 에퀴티</dt><dd id="equity"></dd></dl>
+          <div class="equity-track" aria-hidden="true"><i id="equityFill"></i></div>
+          <p class="result-foot">현재 남은 전원이 끝까지 본다고 가정한 내 평균 팟 지분이에요. 사이드 팟별 받을 금액은 액션 EV에 반영해요.</p>
+        </section>
+        <details class="panel method"><summary>결과는 어떻게 계산하나요?</summary><div>
+          <p>덱에서 내 패·보드·제외 카드를 빼고, 각 상대의 범위에서 서로 겹치지 않게 패를 뽑아요. 같은 패와 런아웃으로 폴드·콜·여러 베팅 크기를 비교해요.</p>
+          <p>칩 EV는 지금 남은 내 스택과 핸드가 끝난 뒤의 스택 차이예요. 각 팟의 참가 자격, 반환되는 초과 베팅, 무승부 분할과 레이크를 반영해요. 베팅액과 팟 분배에는 소수 칩을 허용해요.</p>
+          <p>전원 폴드는 내가 지금 베팅하거나 레이즈했을 때 남은 상대 모두가 그 액션에 즉시 폴드하는 비율이에요.</p>
+          <p>현재 차례까지의 행동은 좌석별 투자액·행동 상태·범위에 반영하세요. 앞으로의 선택은 입력한 성향과 그 시점에 보이는 정보로 추정해요. 95% 오차폭은 반복 추출에서 생긴 오차예요. 상대 성향을 잘못 추정한 데 따른 오차는 별도로 남아요.</p>
+          <p>토너먼트에서는 핸드 종료 스택으로 ICM 예상 상금을 구해요. 다른 테이블의 스택은 이 핸드 동안 고정해요. 전체 10명까지 순위별 확률을 직접 계산하고 더 큰 필드에서는 순위도 표본 추출해요. 동시 탈락은 핸드 시작 스택으로 순위를 정해요. 바운티와 블라인드 상승은 모델 범위 밖이에요.</p>
+          <p>계산과 규칙을 검토할 때 참고한 자료예요. <a href="https://pokerkit.readthedocs.io/en/stable/simulation.html" target="_blank" rel="noreferrer">PokerKit</a>, <a href="https://github.com/julianandrews/pyeval7" target="_blank" rel="noreferrer">eval7</a>, <a href="https://www.pokertda.com/view-poker-tda-rules/" target="_blank" rel="noreferrer">Poker TDA</a></p>
+          <p>카드 그림은 Saul Spatz가 공개 도메인으로 배포한 덱을 사용해요. <a href="https://github.com/saulspatz/SVGCards" target="_blank" rel="noreferrer">SVGCards</a></p>
+        </div></details>
+      </aside>
+    </div>
+    <div class="mobile-tools"><a href="#labInputs">조건 입력</a><button type="button" id="mobileRun">계산 결과 보기</button></div>
+  </main>
+</body>
+</html>
